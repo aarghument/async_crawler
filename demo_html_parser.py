@@ -3,6 +3,14 @@ import json
 
 from async_crawler import AsyncCrawler
 
+import logging
+
+logging.basicConfig(
+    level=logging.WARNING,
+    format="%(asctime)s | %(levelname)s | %(name)s | %(message)s",
+)
+logging.captureWarnings(True)
+
 
 async def main():
     urls = [
@@ -18,7 +26,7 @@ async def main():
     async with AsyncCrawler(max_concurrent=10) as crawler:
         results = await asyncio.gather(
             *(crawler.fetch_and_parse(url) for url in urls),
-            return_exceptions=True
+            return_exceptions=True,
         )
 
     for url, result in zip(urls, results):
