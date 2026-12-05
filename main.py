@@ -5,14 +5,14 @@ from async_crawler import AsyncCrawler
 
 
 async def main():
-    urls =  [
+    urls = [
         "https://example.com",
         "https://www.python.org",
         "https://www.wikipedia.org",
         "https://github.com",
         "https://www.iana.org",
         "https://httpbin.org/status/200",
-        "https://habr.com/ru/feed"
+        "https://habr.com/ru/feed",
     ]
 
     try:
@@ -38,10 +38,7 @@ async def main():
 
         print(f"Последовательная загрузка: {sequential_time:.2f}s")
         print(f"Параллельная загрузка: {concurrent_time:.2f}s")
-        print(
-            f"Ускорение: "
-            f"{sequential_time / concurrent_time:.2f}x"
-        )
+        print(f"Ускорение: " f"{sequential_time / concurrent_time:.2f}x")
     except KeyboardInterrupt:
         pass
 

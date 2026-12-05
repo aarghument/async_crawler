@@ -55,12 +55,8 @@ class TestAsyncCrawler:
         async with AsyncCrawler(max_concurrent=10) as crawler:
             assert await crawler.fetch_urls([]) == {}
 
-
     async def test_concurrent_performance(self, server):
-        urls = [
-            str(server.make_url(f"/delay?id={i}"))
-            for i in range(5)
-        ]
+        urls = [str(server.make_url(f"/delay?id={i}")) for i in range(5)]
 
         start = perf_counter()
         async with AsyncCrawler(max_concurrent=10) as crawler:
