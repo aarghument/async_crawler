@@ -3,3 +3,4 @@ pytest
 pytest-asyncio
 pytest-aiohttp
 beautifulsoup4
+lxml
