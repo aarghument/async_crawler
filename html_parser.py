@@ -15,7 +15,7 @@ def extract_value(tag):
 
 class HTMLParser:
     async def parse_html(self, html: str, url: str) -> dict:
-        soup = BeautifulSoup(html, 'html.parser')
+        soup = BeautifulSoup(html, 'lxml')
         metadata = self.extract_metadata(soup)
 
         return {
@@ -84,3 +84,54 @@ class HTMLParser:
             'description': extract_value(description),
             'keywords': extract_value(keywords),
         }
+
+    def extract_images(self, soup: BeautifulSoup) -> list[dict]:
+        images = []
+        for img in soup.find_all('img', src=True):
+            images.append({'src': img.get('src'), 'alt': img.get('alt')})
+
+        return images
+
+    def extract_headers(self, soup: BeautifulSoup) -> list[dict]:
+        headers = []
+
+        for tag in soup.find_all(['h1', 'h2', 'h3']):
+            headers.append({
+                'tag': tag.name,
+                'text': tag.get_text(separator=' ', strip=True)
+            })
+
+        return headers
+
+    def extract_tables(self, soup: BeautifulSoup) -> list[dict]:
+        tables = []
+
+        for table in soup.find_all('table'):
+            headings = []
+            datasets = []
+
+            for row in table.find_all('tr'):
+                th = row.find_all('th')
+                td = row.find_all('td')
+
+                if th and not td:
+                    headings.extend(
+                        cell.get_text(separator=' ', strip=True)
+                        for cell in th
+                    )
+                elif th or td:
+                    datasets.append([
+                        cell.get_text(separator=' ', strip=True)
+                        for cell in row.find_all(['th', 'td'])
+                    ])
+
+            tables.append({
+                'headers': headings,
+                'rows': datasets
+            })
+
+        return tables
+
+
+    def extract_lists(self, soup: BeautifulSoup) -> list[dict]:
+        pass
