@@ -15,7 +15,16 @@ def extract_value(tag):
 
 class HTMLParser:
     async def parse_html(self, html: str, url: str) -> dict:
-        pass
+        soup = BeautifulSoup(html, 'html.parser')
+        metadata = self.extract_metadata(soup)
+
+        return {
+            'url': url,
+            'title': metadata.get('title'),
+            'text': self.extract_text(soup),
+            'links': self.extract_links(soup, url),
+            'metadata': metadata
+        }
 
     def extract_links(
         self,
